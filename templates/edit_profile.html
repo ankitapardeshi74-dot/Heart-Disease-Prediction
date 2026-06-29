@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Edit Profile Container */
+
+form {
+
+    width: 450px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+
+/* Page Heading */
+
+h2 {
+
+    text-align: center;
+
+    color: #0d6efd;
+
+    margin-top: 30px;
+
+    font-size: 30px;
+
+}
+
+
+
+/* Labels */
+
+form {
+
+    color: #333;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+}
+
+
+
+/* Input Fields */
+
+input,
+textarea {
+
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 10px 0 20px 0;
+
+    border: 1px solid #ccc;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+
+
+/* Focus Effect */
+
+input:focus,
+textarea:focus {
+
+
+    border-color: #0d6efd;
+
+    box-shadow: 0 0 5px rgba(13,110,253,0.4);
+
+}
+
+
+
+/* Textarea */
+
+textarea {
+
+
+    height: 100px;
+
+    resize: none;
+
+}
+
+
+
+/* Update Button */
+
+button {
+
+
+    width: 100%;
+
+    padding: 13px;
+
+    background: #0d6efd;
+
+    color:white;
+
+    border:none;
+
+    border-radius:25px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+
+button:hover {
+
+
+    background:#084298;
+
+    transform:scale(1.03);
+
+}
+
+
+
+/* Mobile Responsive */
+
+@media(max-width:600px){
+
+
+form{
+
+    width:90%;
+
+    padding:20px;
+
+}
+
+
+}
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+
+{% block content %}
+
+
+<h2>Edit Profile</h2>
+
+
+<form method="POST">
+
+
+Name:
+<input type="text" name="full_name" value="{{user.full_name}}">
+
+
+Email:
+<input type="email" name="email" value="{{user.email}}">
+
+
+Phone:
+<input type="text" name="phone" value="{{user.phone}}">
+
+
+Age:
+<input type="number" name="age" value="{{user.age}}">
+
+
+Gender:
+<input type="text" name="gender" value="{{user.gender}}">
+
+
+Address:
+<textarea name="address">
+{{user.address}}
+</textarea>
+
+
+<button type="submit">
+Update Profile
+</button>
+
+
+</form>
+
+
+{% endblock %}
+</body>
+</html>

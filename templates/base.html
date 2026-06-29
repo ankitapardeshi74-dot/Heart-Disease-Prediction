@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <title>Heart Care AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        /* LANGUAGE ICON & DROPDOWN CONTAINER */
+        .language-box {
+            position: relative;
+            display: inline-block;
+            margin-left: 20px;
+            vertical-align: middle;
+        }
+
+        .lang-btn {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .lang-btn:hover {
+            background: #f8f9fa;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .language-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: white;
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            min-width: 120px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Show class managed smoothly via JS */
+        .language-menu.show {
+            display: block;
+        }
+
+        #languageSelect {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            background-color: #fff;
+            outline: none;
+            color: #333;
+        }
+
+        #languageSelect:focus {
+            border-color: #ff4d4d;
+        }
+
+        /* Complete suppression of Google Translate native UI frames and popups */
+        #google_translate_element,
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        .goog-logo-link,
+        .goog-te-gadget,
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-tooltip:hover {
+            display: none !important;
+        }
+
+        body {
+            top: 0px !important;
+            position: static !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            ❤️ Heart Care AI
+        </div>
+
+        <nav>
+            <a href="/home">Home</a>
+            <a href="/predict">Prediction</a>
+            <a href="/history">History</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+
+            <div class="language-box">
+                <button class="lang-btn" onclick="toggleLanguage(event)" title="Change Language">
+                    🌐
+                </button>
+                <div class="language-menu" id="languageMenu">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="mr">मराठी</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="google_translate_element"></div>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <h3>❤️ Take Care Of Your Heart</h3>
+        <p>AI based Heart Disease Prediction System</p>
+        <p>Developed by Rakhi Rajput</p>
+        <p>© 2026 Heart Care AI</p>
+    </footer>
+
+    <script>
+        // Toggles the dropdown language menu visibility
+        function toggleLanguage(event) {
+            event.stopPropagation();
+            let menu = document.getElementById("languageMenu");
+            menu.classList.toggle("show");
+        }
+
+        // Close dropdown dynamically if clicked outside
+        document.addEventListener("click", function (event) {
+            let menu = document.getElementById("languageMenu");
+            let langBox = document.querySelector(".language-box");
+            if (menu && langBox && !langBox.contains(event.target)) {
+                menu.classList.remove("show");
+            }
+        });
+
+        // Initialize Google Translate Element with strict background layout parameters
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,mr,hi',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+            
+            // Sync current drop-down selection value on script load based on cookies
+            setTimeout(syncDropdownWithCookie, 300);
+        }
+
+        // Directly updates Google's translation cookie memory mapping to force structural shifts
+        function setTranslateCookie(lang) {
+            document.cookie = "googtrans=/en/" + lang + "; path=/; domain=" + window.location.hostname;
+            document.cookie = "googtrans=/en/" + lang + "; path=/;";
+        }
+
+        // Execution code that handles clean multi-language routing and resets page state
+        function changeLanguage() {
+            let language = document.getElementById("languageSelect").value;
+            
+            // 1. Persist chosen translation state across cookies
+            setTranslateCookie(language);
+
+            // 2. Clear native memory profiles if falling back to natural English state
+            if(language === 'en') {
+                clearGoogleCookies();
+            }
+
+            // 3. Force instant, clean page update to render the target dictionary text strings
+            window.location.reload();
+        }
+
+        // Clear tracking instances to clean target language memory instantly
+        function clearGoogleCookies() {
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname;
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        }
+
+        // Keeps dropdown visually selected accurately during page changes or updates
+        function syncDropdownWithCookie() {
+            let match = document.cookie.match(new RegExp('(^| )googtrans=([^;]+)'));
+            if (match) {
+                let parts = match[2].split('/');
+                let currentLang = parts[parts.length - 1];
+                if(['en', 'mr', 'hi'].includes(currentLang)){
+                    document.getElementById("languageSelect").value = currentLang;
+                }
+            }
+        }
+    </script>
+
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Prediction
+
+{% endblock %}
+
+
+
+{% block content %}
+<head>
+
+<title>
+Heart Disease Prediction
+</title>
+
+
+<link rel="stylesheet" href="/static/style.css">
+
+
+</head>
+
+
+<body>
+
+
+<div class="main">
+
+
+<div class="card">
+
+
+<h1>
+❤️ Heart Disease Prediction
+</h1>
+
+
+<p class="subtitle">
+Enter patient details to check heart risk
+</p>
+
+
+
+<form method="POST">
+
+
+<div class="grid">
+
+
+<div>
+<label>Age</label>
+<input type="number" name="age">
+</div>
+
+
+
+<div>
+<label>Gender</label>
+
+<select name="sex">
+
+<option value="M">
+Male
+</option>
+
+<option value="F">
+Female
+</option>
+
+</select>
+
+</div>
+
+
+
+
+<div>
+<label>Chest Pain</label>
+
+<select name="chest">
+
+<option>ATA</option>
+<option>NAP</option>
+<option>TA</option>
+<option>ASY</option>
+
+
+</select>
+
+</div>
+
+
+
+<div>
+
+<label>
+Blood Pressure
+</label>
+
+<input type="number" 
+name="bp">
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Cholesterol
+</label>
+
+
+<input type="number"
+name="cholesterol">
+
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Sugar Level
+</label>
+
+
+<select name="fasting">
+
+<option value="0">
+Normal
+</option>
+
+
+<option value="1">
+High
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+ECG
+</label>
+
+
+<select name="ecg">
+
+<option>
+Normal
+</option>
+
+<option>
+ST
+</option>
+
+<option>
+LVH
+</option>
+
+
+</select>
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+Maximum Heart Rate
+</label>
+
+
+<input type="number"
+name="maxhr">
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<label>
+Exercise Angina
+</label>
+
+
+<select name="angina">
+
+
+<option>
+Y
+</option>
+
+
+<option>
+N
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<label>
+Oldpeak
+</label>
+
+
+<input type="number"
+step="0.1"
+name="oldpeak">
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<label>
+Slope
+</label>
+
+
+<select name="slope">
+
+
+<option>
+Up
+</option>
+
+
+<option>
+Flat
+</option>
+
+
+<option>
+Down
+</option>
+
+
+</select>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<button class="predict-btn">
+
+Predict Heart Risk
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% if result %}
+
+
+<div class="result-card">
+
+
+<h2>
+Prediction Result
+</h2>
+
+
+<h1>
+
+{{result}}
+
+</h1>
+
+
+<h3>
+
+Risk :
+{{risk}} %
+
+</h3>
+
+
+</div>
+
+
+
+
+<div class="recommend">
+
+
+<h2>
+🏥 Health Recommendation
+</h2>
+
+
+
+<div class="box">
+
+
+<h3>
+🥗 Diet Plan
+</h3>
+
+
+<p>
+
+{{diet}}
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="box">
+
+
+<h3>
+⚕ Precautions
+</h3>
+
+
+<p>
+
+{{precaution}}
+
+</p>
+
+
+</div>
+
+
+
+<a href="/history">
+
+<button class="history">
+
+View History
+
+</button>
+
+</a>
+
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CHATBOT -->
+
+
+<!-- CHATBOT BUTTON -->
+
+<button class="chat-toggle" onclick="toggleChat()">
+
+❤️
+
+</button>
+
+
+
+
+<!-- CHATBOT BOX -->
+
+<div class="chatbot" id="chatbot">
+
+
+<div class="chat-header">
+
+Health Assistant
+
+<span onclick="toggleChat()">
+✖
+</span>
+
+</div>
+
+
+
+
+<div id="chatbox">
+
+
+<p>
+Hello 👋<br>
+I can help you with heart health tips.
+</p>
+
+
+</div>
+
+
+
+
+<input 
+id="userInput"
+placeholder="Ask your health question">
+
+
+<button onclick="sendMessage()">
+
+Send
+
+</button>
+
+
+
+</div>
+<script>
+
+
+function toggleChat(){
+
+
+let bot=document.getElementById("chatbot");
+
+
+if(bot.style.display==="block"){
+
+bot.style.display="none";
+
+}
+
+else{
+
+
+bot.style.display="block";
+
+
+}
+
+
+}
+
+
+
+
+
+function checkEnter(event){
+
+
+if(event.key==="Enter"){
+
+sendMessage();
+
+}
+
+
+}
+
+
+
+
+
+function sendMessage(){
+
+
+let input=document.getElementById("userInput");
+
+
+let message=input.value.trim();
+
+
+
+if(message===""){
+
+return;
+
+}
+
+
+
+let chat=document.getElementById("chatbox");
+
+
+
+chat.innerHTML +=
+
+"<p><b>You:</b> "+message+"</p>";
+
+
+
+
+let reply="";
+
+
+
+let text=message.toLowerCase();
+
+
+
+
+if(text.includes("bp") || text.includes("blood pressure")){
+
+
+reply="For high BP: Reduce salt, avoid junk food, walk 30 minutes daily, manage stress and check BP regularly.";
+
+
+}
+
+
+
+
+else if(text.includes("cholesterol")){
+
+
+reply="For cholesterol: Eat oats, fruits, vegetables, nuts and avoid oily fried food.";
+
+
+}
+
+
+
+
+
+else if(text.includes("diet")){
+
+
+reply="Heart healthy diet: Fruits, vegetables, whole grains, fish, low oil food and less sugar.";
+
+
+}
+
+
+
+
+else if(text.includes("exercise")){
+
+
+reply="Exercise: Walking, yoga and light cardio 30 minutes daily can improve heart health.";
+
+
+}
+
+
+
+
+else if(text.includes("heart")){
+
+
+reply="Avoid smoking, maintain weight, control BP, sugar and cholesterol with regular checkups.";
+
+
+}
+
+
+
+
+else{
+
+
+reply="I suggest maintaining healthy lifestyle, balanced diet and regular medical checkups.";
+
+
+}
+
+
+
+
+
+chat.innerHTML +=
+
+
+"<p><b>Assistant:</b> "+reply+"</p>";
+
+
+
+
+input.value="";
+
+
+
+chat.scrollTop=chat.scrollHeight;
+
+
+}
+
+
+
+
+</script>
+</body>
+
+
+</html>
+{% endblock %}

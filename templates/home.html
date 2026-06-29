@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+
+margin:0;
+
+font-family:'Segoe UI',Arial;
+
+background:#ffffff;
+
+}
+
+
+
+
+/* HERO */
+
+.hero{
+
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:70px 8%;
+
+
+background:linear-gradient(
+120deg,
+#ffffff,
+#ffe8ed
+);
+
+
+}
+
+
+
+.hero-content{
+
+
+width:45%;
+
+
+}
+
+
+
+.hero-content h1{
+
+
+font-size:55px;
+
+color:#16324f;
+
+line-height:1.2;
+
+
+}
+
+
+
+.hero-content span{
+
+
+color:#e63946;
+
+
+}
+
+
+
+.hero-content p{
+
+
+font-size:18px;
+
+color:#666;
+
+line-height:1.6;
+
+
+}
+
+
+
+
+
+/* BUTTONS */
+
+
+.hero-buttons{
+
+
+margin-top:30px;
+
+
+}
+
+
+
+.predict-home,
+.history-home{
+
+
+padding:14px 30px;
+
+border-radius:8px;
+
+font-size:16px;
+
+cursor:pointer;
+
+margin-right:15px;
+
+
+}
+
+
+
+.predict-home{
+
+
+background:#e63946;
+
+color:white;
+
+border:none;
+
+
+}
+
+
+
+.history-home{
+
+
+background:white;
+
+color:#e63946;
+
+border:2px solid #e63946;
+
+
+}
+
+
+
+
+.predict-home:hover{
+
+
+background:#b71c1c;
+
+
+}
+
+
+
+
+
+
+/* HEART IMAGE */
+
+
+.heart-image{
+
+
+width:50%;
+
+text-align:center;
+
+
+}
+
+
+
+
+.heart-image img{
+
+
+width:450px;
+
+animation:heartbeat 1.5s infinite;
+
+
+}
+
+
+
+
+
+@keyframes heartbeat{
+
+
+0%{
+
+transform:scale(1);
+
+}
+
+
+
+50%{
+
+transform:scale(1.08);
+
+
+}
+
+
+
+100%{
+
+transform:scale(1);
+
+
+}
+
+
+}
+
+
+
+
+
+/* FEATURES */
+
+
+.features{
+
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+padding:40px 8%;
+
+
+}
+
+
+
+
+
+.feature-card{
+
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.12);
+
+
+transition:.3s;
+
+
+}
+
+
+
+
+.feature-card:hover{
+
+
+transform:translateY(-10px);
+
+
+}
+
+
+
+.feature-card h3{
+
+
+color:#16324f;
+
+
+}
+
+
+
+.feature-card p{
+
+
+color:#666;
+
+
+}
+
+
+
+
+
+@media(max-width:900px){
+
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+
+
+.hero-content,
+.heart-image{
+
+width:100%;
+
+}
+
+
+
+.hero-content h1{
+
+font-size:40px;
+
+}
+
+
+
+.heart-image img{
+
+
+width:300px;
+
+
+}
+
+
+
+.features{
+
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+
+
+{% block title %}
+Home
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+
+<h1>
+
+Take Care Of Your
+
+<br>
+
+<span>
+Heart Health
+</span>
+
+</h1>
+
+
+
+<p>
+
+Early prediction can save lives.
+Check your heart disease risk using
+our advanced prediction system.
+
+</p>
+
+
+
+<div class="hero-buttons">
+
+
+<a href="/predict">
+
+<button class="predict-home">
+
+♡ Predict Now
+
+</button>
+
+</a>
+
+
+
+<a href="/history">
+
+<button class="history-home">
+
+View History
+
+</button>
+
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="heart-image">
+
+
+<img src="/static/images/heart.png">
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<section class="features">
+
+
+<div class="feature-card">
+
+
+<h3>
+Heart Disease Prediction
+</h3>
+
+
+<p>
+AI based prediction system helps to check heart risk.
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="feature-card">
+
+
+<h3>
+Secure & Private
+</h3>
+
+
+<p>
+Your health information is stored safely.
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="feature-card">
+
+
+<h3>
+Track Your History
+</h3>
+
+
+<p>
+View your previous heart predictions anytime.
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="feature-card">
+
+
+<h3>
+User Profile
+</h3>
+
+
+<p>
+Manage your personal information easily.
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+{% endblock %}
+</body>
+</html>

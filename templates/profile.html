@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Profile Page */
+
+.profile-card {
+
+    width: 450px;
+
+    margin: 50px auto;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* Heading */
+
+.profile-card h1 {
+
+    color: #0d6efd;
+
+    margin-bottom: 25px;
+
+    font-size: 32px;
+
+}
+
+
+
+.profile-card h2 {
+
+    color: #333;
+
+    font-size: 22px;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* User Information */
+
+.profile-card p {
+
+    background: #f4f8ff;
+
+    padding: 12px;
+
+    margin: 10px 0;
+
+    border-radius: 10px;
+
+    text-align: left;
+
+    color: #444;
+
+    font-size: 16px;
+
+}
+
+
+
+/* Heart Care Text */
+
+.profile-card p:last-of-type {
+
+    text-align: center;
+
+    background: #e8fff0;
+
+    color: green;
+
+    font-weight: bold;
+
+}
+
+
+
+/* Edit Button */
+
+.profile-card button {
+
+
+    margin-top: 20px;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #0d6efd;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+
+.profile-card button:hover {
+
+
+    background: #084298;
+
+    transform: scale(1.05);
+
+}
+
+
+
+/* Mobile Responsive */
+
+@media(max-width:600px){
+
+
+.profile-card{
+
+    width:90%;
+
+    padding:20px;
+
+}
+
+
+}
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="profile-card">
+
+
+<h1>
+User Profile
+</h1>
+
+
+<h2>
+Username : {{user.username}}
+</h2>
+
+
+<p>
+Name : {{user.full_name}}
+</p>
+
+
+<p>
+Email : {{user.email}}
+</p>
+
+
+<p>
+Phone : {{user.phone}}
+</p>
+
+
+<p>
+Age : {{user.age}}
+</p>
+
+
+<p>
+Gender : {{user.gender}}
+</p>
+
+
+<p>
+Address : {{user.address}}
+</p>
+
+
+<p>
+Registered Heart Care User ❤️
+</p>
+
+
+<a href="/edit_profile">
+
+<button>
+Edit Profile
+</button>
+
+</a>
+
+
+</div>
+
+
+{% endblock %}
+</body>
+</html>
