@@ -20,6 +20,154 @@ Heart Disease Prediction
 
 
 <link rel="stylesheet" href="/static/style.css">
+<style>
+    .recommend-container {
+
+    width: 80%;
+    margin: 40px auto;
+    text-align: center;
+
+}
+
+
+.recommend-container h2 {
+
+    font-size: 32px;
+    color: #1b5e20;
+    margin-bottom: 25px;
+
+}
+
+
+
+.recommend-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 
+    0px 8px 25px rgba(0,0,0,0.15);
+
+}
+
+
+
+.recommend-box {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    text-align: left;
+
+}
+
+
+
+.diet {
+
+    background: #e8f5e9;
+
+    border-left: 6px solid #2e7d32;
+
+}
+
+
+
+.precaution {
+
+    background: #fff3e0;
+
+    border-left: 6px solid #ef6c00;
+
+}
+
+
+
+.icon {
+
+    font-size: 45px;
+
+}
+
+
+
+.recommend-box h3 {
+
+    font-size: 22px;
+
+    margin-bottom: 10px;
+
+    color: #333;
+
+}
+
+
+
+.recommend-box p {
+
+    font-size: 17px;
+
+    color: #555;
+
+    line-height: 1.6;
+
+}
+
+
+
+.history-btn {
+
+
+    margin-top: 20px;
+
+    padding: 14px 35px;
+
+
+    border: none;
+
+    border-radius: 30px;
+
+
+    background: #1565c0;
+
+
+    color: white;
+
+
+    font-size: 17px;
+
+
+    cursor: pointer;
+
+
+    transition: 0.3s;
+
+}
+
+
+
+.history-btn:hover {
+
+
+    background:#0d47a1;
+
+
+    transform: scale(1.05);
+
+}
+</style>
 
 
 </head>
@@ -340,66 +488,64 @@ Risk :
 
 
 
-<div class="recommend">
+<div class="recommend-container">
+
+    <h2>Health Recommendation</h2>
 
 
-<h2>
-🏥 Health Recommendation
-</h2>
+    <div class="recommend-card">
 
 
+        <div class="recommend-box diet">
 
-<div class="box">
+            <div class="icon">
+                🥗
+            </div>
 
+            <div>
+                <h3>
+                    Diet Plan
+                </h3>
 
-<h3>
-🥗 Diet Plan
-</h3>
+                <p>
+                    {{diet}}
+                </p>
+            </div>
 
-
-<p>
-
-{{diet}}
-
-</p>
-
-
-</div>
-
-
-
-
-
-<div class="box">
-
-
-<h3>
-⚕ Precautions
-</h3>
-
-
-<p>
-
-{{precaution}}
-
-</p>
-
-
-</div>
+        </div>
 
 
 
-<a href="/history">
+        <div class="recommend-box precaution">
 
-<button class="history">
+            <div class="icon">
+                ⚠️
+            </div>
 
-View History
+            <div>
+                <h3>
+                    Precautions
+                </h3>
 
-</button>
+                <p>
+                    {{precaution}}
+                </p>
+            </div>
 
-</a>
+        </div>
 
 
+
+        <a href="/history">
+
+            <button class="history-btn">
+                View History
+            </button>
+
+        </a>
+
+
+    </div>
 
 </div>
 
@@ -411,13 +557,6 @@ View History
 
 
 </div>
-
-
-
-
-
-
-
 <!-- CHATBOT -->
 
 

@@ -26,18 +26,26 @@ expected_columns = joblib.load("columns.pkl")
 # DATABASE
 
 
+# def get_db():
+
+#     mysql.connector.connect(
+#     host="localhost",
+#     user="root",
+#     password="Ankii@17",
+#     database="heart_db"
+# )
+
+
 def get_db():
-
-    return mysql.connector.connect(
-
-        host="localhost",
-        user="root",
-        password="rakhi@123",
-        database="heart_db"
-
-    )
-
-
+    try:
+        return mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="Ankii@17",
+            database="heart_db"
+        )
+    except:
+        return None
 
 # PASSWORD HASH
 
@@ -52,40 +60,44 @@ def hash_password(password):
 # REGISTER
 
 
-@app.route("/register",methods=["GET","POST"])
+@app.route("/register", methods=["GET","POST"])
 def register():
-
 
     if request.method=="POST":
 
+        username = request.form["username"]
 
-        username=request.form["username"]
-
-        password=hash_password(
+        password = hash_password(
             request.form["password"]
         )
 
-
-        full_name=request.form["full_name"]
-
-        email=request.form["email"]
-
-        phone=request.form["phone"]
-
-        age=request.form["age"]
-
-        gender=request.form["gender"]
-
-        address=request.form["address"]
+        full_name = request.form["full_name"]
+        email = request.form["email"]
+        phone = request.form["phone"]
+        age = request.form["age"]
+        gender = request.form["gender"]
+        address = request.form["address"]
 
 
-
-        con=get_db()
-
-        cur=con.cursor()
+        con = get_db()
+        cur = con.cursor()
 
 
+        # Check duplicate username
+        cur.execute(
+            "SELECT * FROM users WHERE username=%s",
+            (username,)
+        )
 
+        user = cur.fetchone()
+
+
+        if user:
+            con.close()
+            return "Username already exists. Please register with another email."
+
+
+        # Insert user
         cur.execute(
 
         """
@@ -100,7 +112,6 @@ def register():
         gender,
         address
         )
-
 
         VALUES
         (%s,%s,%s,%s,%s,%s,%s,%s)
@@ -122,20 +133,13 @@ def register():
 
 
         con.commit()
-
         con.close()
-
 
 
         return redirect("/")
 
 
-
     return render_template("register.html")
-
-
-# LOGIN
-
 
 @app.route("/",methods=["GET","POST"])
 
@@ -208,21 +212,9 @@ def generate_pdf(username,result,risk,diet,precaution):
     if not os.path.exists("reports"):
 
         os.makedirs("reports")
-
-
-
     path="reports/"+username+"_report.pdf"
-
-
-
     pdf=SimpleDocTemplate(path)
-
-
-
     style=getSampleStyleSheet()
-
-
-
     content=f"""
 
 Heart Disease Prediction Report
